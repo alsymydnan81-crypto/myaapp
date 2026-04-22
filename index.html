@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>مصرف الراجحي - النظام السيادي المتكامل 2026</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --rajhi-blue: #0A1C5A;
+            --rajhi-bright: #0055FF;
+            --bg-pure: #FFFFFF;
+            --success-green: #4ADE80;
+            --danger-red: #EF4444;
+            --text-dark: #000000;
+            --text-gray: #555555;
+            --border-gray: #F0F0F0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--bg-pure); min-height: 100vh; overflow: hidden; display:flex; flex-direction:column; position:relative; }
+
+        body::before {
+            content: ""; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 85%; height: 70%; background: url('https://i.postimg.cc/3rXCdVhW/FB_IMG_1745442053833.jpg') no-repeat center;
+            background-size: contain; opacity: 0.03; z-index: -1; pointer-events: none; filter: grayscale(1);
+        }
+
+        .app-header {
+            background: rgba(255,255,255,0.98); backdrop-filter: blur(15px);
+            padding: 55px 25px 20px; display:flex; justify-content:space-between; align-items:center;
+            border-bottom:1.5px solid rgba(0,0,0,0.05); z-index:2000; box-shadow:0 8px 30px rgba(10,28,90,0.08);
+        }
+        .header-logo-3d { text-align:center; flex:1; cursor:pointer; }
+        .header-logo-3d img { width:50px; filter: drop-shadow(4px 8px 12px rgba(10,28,90,0.4)); transition:0.3s; }
+        .header-logo-3d h1 { font-size:17px; font-weight:900; color:var(--rajhi-blue); margin-top:5px; }
+
+        .page { display:none; flex:1; overflow-y:auto; padding-bottom:160px; position:relative; z-index:10; }
+        .page.active { display:block; animation: fadePage .4s ease-out; }
+        @keyframes fadePage { from { opacity:0; transform:translateY(15px);} to { opacity:1; transform:none; } }
+
+        .premium-card {
+            background: linear-gradient(135deg,#0A1C5A 0%,#1D3DB1 100%); margin:25px; border-radius:35px;
+            padding:35px; color:white; box-shadow:0 25px 50px -12px rgba(10,28,90,0.4); position:relative; overflow:hidden;
+        }
+        .card-balance { font-family:'Inter'; font-size:40px; font-weight:900; margin:10px 0; letter-spacing:-1px; }
+
+        .grid-services { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; padding:10px 25px; }
+        .service-btn { background:white; border-radius:20px; padding:20px 5px; text-align:center; box-shadow:0 10px 20px rgba(0,0,0,0.03); border:1px solid #F0F3F7; }
+
+        .nav-master {
+            position:fixed; bottom:0; width:100%; height:110px; background:rgba(255,255,255,0.98); backdrop-filter: blur(20px);
+            display:flex; align-items:center; justify-content:space-around; border-top:1px solid #EEE; z-index:5000; padding-bottom:25px;
+        }
+        .nav-link { text-align:center; color:#B0B9C5; font-size:11px; font-weight:900; cursor:pointer; }
+        .nav-link.active { color:var(--rajhi-blue); }
+        .halo-ring { width:85px; height:85px; background:white; border-radius:50%; margin-top:-75px; border:4px solid #FFF; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 25px rgba(0,85,255,0.2); position:relative; }
+        .halo-ring::after { content:""; position:absolute; width:110%; height:110%; border-radius:50%; border:2px solid var(--rajhi-bright); animation:pulse 2s infinite; box-shadow:0 0 15px var(--rajhi-bright); }
+        @keyframes pulse { 0%{ transform:scale(0.9); opacity:0.8;} 100%{ transform:scale(1.2); opacity:0;} }
+
+        .sel-opt { flex:1; text-align:center; padding:14px; border-radius:16px; font-size:13px; font-weight:800; color:#999; cursor:pointer; transition:0.3s; }
+        .sel-opt.active { background:white; color:var(--rajhi-bright); box-shadow:0 4px 12px rgba(0,0,0,0.08); }
+
+        .input-box-elite { background:#F8F9FB; margin:15px 25px; padding:20px; border-radius:22px; border:1.5px solid #EEE; }
+        .input-box-elite label { display:block; font-size:11px; color:#999; font-weight:900; margin-bottom:8px; }
+        .input-box-elite input, .input-box-elite select { width:100%; border:none; background:transparent; outline:none; font-size:16px; font-weight:900; color:var(--rajhi-blue); }
+
+        .transfer-panel { padding-bottom: 10px; }
+        .transfer-mini-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding:0 25px 8px; }
+        .transfer-mini-card {
+            background:white; border:1px solid #EEF2F7; border-radius:20px; padding:16px 10px; text-align:center;
+            box-shadow:0 8px 20px rgba(10,28,90,0.05);
+        }
+        .transfer-mini-card i { font-size:20px; margin-bottom:10px; display:block; color:var(--rajhi-bright); }
+        .transfer-mini-card span { font-size:11px; font-weight:900; color:var(--rajhi-blue); line-height:1.5; display:block; }
+        .transfer-title-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+        .transfer-title-badge {
+            min-width:48px; height:48px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg,#EAF1FF 0%,#F8FBFF 100%); color:var(--rajhi-bright); font-size:20px;
+            box-shadow: inset 0 0 0 1px rgba(0,85,255,0.08);
+        }
+        .input-box-elite.iconized { padding:16px 18px; }
+        .field-shell { display:flex; align-items:center; gap:14px; }
+        .field-icon-wrap {
+            width:50px; min-width:50px; height:50px; border-radius:16px; background:white; color:var(--rajhi-bright);
+            display:flex; align-items:center; justify-content:center; box-shadow:0 8px 18px rgba(0,85,255,0.10); font-size:18px;
+        }
+        .field-content { flex:1; }
+        .field-content label { margin-bottom:6px; }
+        .amount-row-elite { display:flex; align-items:center; gap:12px; }
+        .amount-chip {
+            min-width:56px; height:56px; border-radius:18px; background:white; display:flex; align-items:center; justify-content:center;
+            color:#10B981; box-shadow:0 8px 18px rgba(16,185,129,0.10); font-size:20px;
+        }
+        .amount-field-wrap { flex:2; }
+        .currency-wrap {
+            flex:1; display:flex; align-items:center; gap:10px; background:white; border-radius:18px; padding:0 14px; min-height:56px;
+            box-shadow:0 8px 18px rgba(10,28,90,0.05);
+        }
+        .currency-wrap i { color:#F59E0B; }
+        .transfer-action-btn {
+            background:linear-gradient(135deg,#0055FF 0%,#0A1C5A 100%); color:white; margin:30px 25px; padding:22px; border-radius:50px;
+            text-align:center; font-weight:900; font-size:20px; cursor:pointer; box-shadow:0 18px 35px rgba(0,85,255,0.28);
+            display:flex; align-items:center; justify-content:center; gap:12px;
+        }
+        .receipt-hero-note {
+            margin: 18px 25px 0; background:#F7FAFF; border:1px solid #E6EEFF; border-radius:20px; padding:16px 18px;
+            display:flex; align-items:center; gap:12px; color:var(--rajhi-blue);
+        }
+        .receipt-hero-note i { width:42px; height:42px; border-radius:14px; background:white; display:flex; align-items:center; justify-content:center; color:var(--rajhi-bright); box-shadow:0 8px 18px rgba(0,85,255,0.08); }
+
+        .toast-notification { position:fixed; top:-150px; left:50%; transform:translateX(-50%); width:90%; max-width:400px; background:rgba(144,164,255,0.95); backdrop-filter: blur(10px); border-radius:18px; padding:15px 20px; box-shadow:0 15px 35px rgba(0,0,0,0.2); z-index:9999; display:flex; flex-direction:column; transition: top .5s cubic-bezier(.175,.885,.32,1.275); }
+        .toast-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+        .toast-body { font-size:15px; font-weight:900; color:var(--text-dark); text-align:right; line-height:1.4; }
+
+        .overlay-screen { position:fixed; top:0; left:0; width:100%; height:100%; z-index:6000; display:none; flex-direction:column; align-items:center; justify-content:center; color:white; }
+        #loading-screen { background: rgba(255,255,255,0.95); color:var(--rajhi-blue); }
+        #success-screen { background: linear-gradient(180deg,#0A1C5A 0%,#1A3BB0 100%); }
+        #fail-screen { background: linear-gradient(180deg,#7F1D1D 0%,#DC2626 100%); }
+        .spinner { width:60px; height:60px; border:6px solid #F0F0F0; border-top:6px solid var(--rajhi-bright); border-radius:50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0%{ transform:rotate(0deg);} 100%{ transform:rotate(360deg);} }
+
+        #admin-panel { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9000; display:none; align-items:center; justify-content:center; padding:20px; }
+        .admin-box { background:white; width:100%; border-radius:25px; padding:25px; direction:rtl; }
+
+        /* RECEIPT STYLES (Flipped: container uses LTR to restore original left/right) */
+        .receipt-container {
+            width: 650px;
+            background: #ffffff;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+            position: relative;
+            margin: 30px auto;
+            direction: ltr; /* <- flipped to LTR so left/right placement is as intended */
+            text-align: left;
+            padding-bottom: 110px;
+            border-radius: 4px;
+            overflow: visible;
+        }
+
+        .top-line { height: 12px; background-color: #1a2a52; width:100%; display:block; }
+
+        .header-image { width:100%; display:block; }
+        .header-image img { width:100%; height:auto; display:block; object-fit:contain; }
+
+        .footer-image { width:100%; padding: 6px 36px 28px 36px; }
+        .footer-image img { width:100%; height:auto; display:block; object-fit:contain; }
+
+        .sub-header {
+            padding: 15px 36px;
+            display:flex;
+            align-items:flex-end;
+            justify-content:space-between;
+            gap:12px;
+            position:relative;
+            min-height:60px;
+        }
+
+        /* ensure beneficiary is visually on the left, date on the right */
+        .beneficiary-text { color:#5e6670; font-weight:600; font-size:14px; text-align:left; direction:rtl; }
+        .date-block { text-align:right; min-width:220px; }
+        .date-label { font-size:13px; color:#0a1c3a; font-weight:700; margin-bottom:6px; font-family:'Inter',sans-serif; }
+        .date-value { font-size:14px; color:#0a1c3a; font-weight:700; font-family:'Inter',sans-serif; direction:ltr; white-space: nowrap; }
+
+        .details-bar {
+            background-color: #eff2f6;
+            margin: 0 36px;
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #223247;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .data-content { padding: 18px 36px 24px 36px; }
+        .data-row {
+            display: grid;
+            grid-template-columns: 120px 1fr 120px;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 0;
+            border-bottom: 1px solid #e9edf0;
+        }
+        .data-row:last-child { border-bottom: none; padding-bottom: 6px; }
+
+        /* Left column is English label, right column is Arabic label */
+        .label-en { font-family:'Inter',sans-serif; font-weight:700; color:#0a1c3a; font-size:15px; text-align:left; }
+        .center-data { text-align:center; color:#263244; font-size:15.5px; line-height:1.6; font-family:'Inter',sans-serif; }
+        .label-ar { font-family:'Cairo',sans-serif; font-weight:700; color:#0a1c3a; font-size:15px; text-align:right; direction:rtl; }
+        .bold-text { font-weight:800; font-size:16px; }
+        .muted { color:#6b7280; font-size:14px; font-family:'Inter',sans-serif; }
+
+        .receipt-actions {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px 20px;
+            background: white;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 -6px 24px rgba(0,0,0,0.06);
+            z-index: 1000;
+            justify-content: center;
+        }
+        .receipt-actions .primary { flex:2; background:var(--rajhi-blue); color:white; border:none; padding:16px; border-radius:40px; font-weight:900; font-size:15px; cursor:pointer; }
+        .receipt-actions .secondary { flex:1; background:#F3F4F6; color:#555; border:none; padding:16px; border-radius:40px; font-weight:900; font-size:15px; cursor:pointer; }
+
+        @media (max-width:700px) {
+            .receipt-container { width: calc(100% - 24px); }
+            .data-row { grid-template-columns: 90px 1fr 90px; }
+            .date-block { min-width:160px; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="notif-sound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+    <div id="toast" class="toast-notification">
+        <div class="toast-header">
+            <span>AlRajhiBank</span>
+            <div class="icon"><i class="fa-solid fa-check"></i></div>
+        </div>
+        <div class="toast-body" id="toast-msg">تم خصم مبلغ 5,000 SAR من حسابك</div>
+    </div>
+
+    <div id="loading-screen" class="overlay-screen">
+        <div class="spinner"></div>
+        <h2 style="margin-top:25px;font-weight:900;font-size:20px;color:var(--rajhi-blue);">جاري معالجة الطلب بأمان...</h2>
+    </div>
+
+    <div id="success-screen" class="overlay-screen">
+        <div class="circle-icon success"><i class="fa-solid fa-check"></i></div>
+        <h2 style="font-weight:900;font-size:26px;">تم التحويل بنجاح</h2>
+        <p id="success-amt" style="opacity:0.9;margin-top:10px;font-family:'Inter';font-size:18px;"></p>
+        <div style="background:rgba(255,255,255,0.15);padding:18px 40px;border-radius:40px;margin-top:40px;font-weight:900;cursor:pointer;border:1px solid rgba(255,255,255,0.3);" onclick="showReceipt()"><i class="fa-solid fa-file-invoice-dollar" style="margin-inline-end:8px;"></i>View Official Receipt</div>
+    </div>
+
+    <div id="fail-screen" class="overlay-screen">
+        <div class="circle-icon fail" style="background:#991B1B;"><i class="fa-solid fa-xmark"></i></div>
+        <h2 style="font-weight:900;font-size:26px;">عفواً، لم يتم تنفيذ العملية</h2>
+        <p id="fail-reason" style="opacity:0.9;margin-top:15px;font-size:14px;text-align:center;padding:0 20px;">الرصيد غير كافٍ لإتمام هذه العملية.</p>
+        <div style="background:white;color:#DC2626;padding:18px 40px;border-radius:40px;margin-top:40px;font-weight:900;cursor:pointer;" onclick="closeOverlays()"><i class="fa-solid fa-rotate-left" style="margin-inline-end:8px;"></i>العودة وتعديل البيانات</div>
+    </div>
+
+    <div id="admin-panel">
+        <div class="admin-box">
+            <h3>الواجهة الخلفية (Backend)</h3>
+            <div class="admin-row">
+                <label>اسم صاحب الحساب</label>
+                <input type="text" id="admin-name" value="سلطان القحطاني">
+            </div>
+            <div class="admin-row">
+                <label>الرصيد الإجمالي (SAR)</label>
+                <input type="text" id="admin-bal" value="99,990,000.00">
+            </div>
+            <div class="admin-row">
+                <label>حالة التحويل القادم</label>
+                <select id="admin-status">
+                    <option value="success">✅ نجاح العملية وإصدار إيصال</option>
+                    <option value="fail">❌ رفض العملية (إلغاء)</option>
+                </select>
+            </div>
+            <div class="admin-row" id="admin-reason-row" style="display:none;">
+                <label>سبب الرفض (يظهر للمستخدم)</label>
+                <input type="text" id="admin-reason" value="تم تجاوز الحد اليومي للتحويلات.">
+            </div>
+            <div class="admin-btn" onclick="saveAdmin()" style="margin-top:14px;padding:12px 18px;background:var(--rajhi-blue);color:#fff;border-radius:12px;text-align:center;cursor:pointer;font-weight:900;">حفظ وتحديث النظام</div>
+        </div>
+    </div>
+
+    <header class="app-header">
+        <i class="fa-solid fa-headset" style="font-size:22px;color:var(--rajhi-blue);"></i>
+        <div class="header-logo-3d" onclick="adminAccess()">
+            <img src="https://i.postimg.cc/3rXCdVhW/FB_IMG_1745442053833.jpg" alt="logo">
+            <h1 style="font-size:17px;font-weight:900;color:var(--rajhi-blue);margin-top:5px;">مصرف الراجحي</h1>
+        </div>
+        <i class="fa-regular fa-bell" style="font-size:22px;color:var(--rajhi-blue);"></i>
+    </header>
+
+    <section id="home" class="page active">
+        <div class="premium-card">
+            <p style="font-size:14px;opacity:0.8;font-weight:700;">الرصيد الإجمالي المتاح</p>
+            <div class="card-balance">SAR <span id="main-bal">99,990,000.00</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:25px;">
+                <p id="main-user" style="font-weight:900;font-size:18px;text-shadow:0 2px 4px rgba(0,0,0,0.2);">سلطان القحطاني</p>
+                <i class="fa-solid fa-shield-check" style="font-size:22px;color:var(--success-green);"></i>
+            </div>
+        </div>
+
+        <div class="grid-services">
+            <div class="service-btn" onclick="navTo('transfer', document.querySelectorAll('.nav-link')[1])">
+                <i class="fa-solid fa-money-bill-transfer" style="color:var(--rajhi-bright);"></i>
+                <span style="font-size:11px;font-weight:900;color:var(--rajhi-blue);">التحويل</span>
+            </div>
+            <div class="service-btn" onclick="navTo('payments', document.querySelectorAll('.nav-link')[3])">
+                <i class="fa-solid fa-receipt" style="color:#F59E0B;"></i>
+                <span style="font-size:11px;font-weight:900;color:var(--rajhi-blue);">المدفوعات</span>
+            </div>
+            <div class="service-btn">
+                <i class="fa-solid fa-credit-card" style="color:#0EA5E9;"></i>
+                <span style="font-size:11px;font-weight:900;color:var(--rajhi-blue);">البطاقات</span>
+            </div>
+            <div class="service-btn">
+                <i class="fa-solid fa-chart-line" style="color:#10B981;"></i>
+                <span style="font-size:11px;font-weight:900;color:var(--rajhi-blue);">الاستثمار</span>
+            </div>
+        </div>
+
+        <div style="padding:15px 25px;">
+            <h3 style="color:var(--rajhi-blue);font-weight:900;margin-bottom:15px;">العمليات الأخيرة</h3>
+            <div id="home-feed-container"></div>
+        </div>
+    </section>
+
+    <section id="transfer" class="page">
+        <div class="transfer-panel">
+            <div style="padding:25px 25px 0;">
+                <div class="transfer-title-row">
+                    <div>
+                        <h2 style="font-weight:900;color:var(--rajhi-blue);font-size:24px;">تحويل دولي جديد</h2>
+                        <p style="font-size:12px;color:#7B8794;font-weight:800;margin-top:6px;">واجهة تحويل مطوّرة مع أيقونات لكل خطوة</p>
+                    </div>
+                    <div class="transfer-title-badge"><i class="fa-solid fa-money-bill-transfer"></i></div>
+                </div>
+            </div>
+
+            <div class="transfer-mini-cards">
+                <div class="transfer-mini-card"><i class="fa-solid fa-earth-asia"></i><span>تحويل دولي</span></div>
+                <div class="transfer-mini-card"><i class="fa-solid fa-user-check"></i><span>بيانات المستفيد</span></div>
+                <div class="transfer-mini-card"><i class="fa-solid fa-shield-halved"></i><span>تحقق آمن</span></div>
+                <div class="transfer-mini-card"><i class="fa-solid fa-receipt"></i><span>إيصال فوري</span></div>
+            </div>
+
+        <div style="display:flex;background:#F4F7FA;margin:20px 25px;padding:6px;border-radius:20px;border:1px solid #EEE;">
+            <div class="sel-opt active" onclick="switchIn('acc', this)">رقم الحساب</div>
+            <div class="sel-opt" onclick="switchIn('iban', this)">الآيبان</div>
+            <div class="sel-opt" onclick="switchIn('phone', this)">رقم الجوال</div>
+        </div>
+
+        <div class="input-box-elite iconized">
+            <div class="field-shell">
+                <div class="field-icon-wrap"><i class="fa-solid fa-earth-americas"></i></div>
+                <div class="field-content">
+                    <label>الدولة المستلمة (50 دولة متوفرة)</label>
+                    <select id="country-dropdown"></select>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-box-elite iconized">
+            <div class="field-shell">
+                <div class="field-icon-wrap"><i class="fa-solid fa-building-columns"></i></div>
+                <div class="field-content">
+                    <label id="input-label">رقم الحساب</label>
+                    <input type="text" id="dynamic-input" placeholder="أدخل رقم حساب المستفيد المكون من 15 خانة">
+                </div>
+            </div>
+        </div>
+
+        <div class="input-box-elite iconized">
+            <div class="field-shell">
+                <div class="field-icon-wrap"><i class="fa-solid fa-user-large"></i></div>
+                <div class="field-content">
+                    <label>اسم المستفيد الكامل</label>
+                    <input type="text" id="beneficiary-name" placeholder="الاسم الرباعي كما في الهوية">
+                </div>
+            </div>
+        </div>
+
+        <div class="input-box-elite iconized">
+            <label>المبلغ والعملة</label>
+            <div class="amount-row-elite">
+                <div class="amount-chip"><i class="fa-solid fa-sack-dollar"></i></div>
+                <div class="amount-field-wrap">
+                    <input type="number" id="transfer-amount" placeholder="0.00" style="width:100%;min-height:56px;background:white;border-radius:18px;padding:0 16px;box-shadow:0 8px 18px rgba(10,28,90,0.05);">
+                </div>
+                <div class="currency-wrap">
+                    <i class="fa-solid fa-coins"></i>
+                    <select style="flex:1;">
+                        <option>SAR</option><option>USD</option><option>EUR</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="receipt-hero-note">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+                <div style="font-weight:900;font-size:13px;">تنبيه التحويل</div>
+                <div style="font-size:12px;color:#6B7280;font-weight:800;">تأكد من اسم المستفيد والحساب قبل إرسال العملية.</div>
+            </div>
+        </div>
+
+        <div class="transfer-action-btn" onclick="processTransfer()"><i class="fa-solid fa-paper-plane"></i><span>تأكيد وإرسال التحويل</span></div>
+        </div>
+    </section>
+
+    <section id="payments" class="page">
+        <div style="padding:25px 25px 0;">
+            <h2 style="font-weight:900;color:var(--rajhi-blue);font-size:24px;">المدفوعات وسداد الفواتير</h2>
+        </div>
+        <div id="pay-grid" class="pay-grid" style="padding-top:20px;"></div>
+    </section>
+
+    <!-- RECEIPT -->
+    <section id="receipt-page" class="page">
+        <div class="receipt-container" role="region" aria-label="Receipt">
+            <div class="top-line"></div>
+
+            <div class="header-image">
+                <img src="https://i.postimg.cc/vT6bc359/IMG_20260404_WA0005(1).jpg" alt="Al Rajhi Header">
+            </div>
+
+            <div class="sub-header">
+                <div class="beneficiary-text">مستفيد مصرف الراجحي alrajhi bank beneficiary</div>
+
+                <div class="date-block">
+                    <div class="date-label">Date التاريخ</div>
+                    <div class="date-value" id="receipt-date">2025/10/09 &nbsp;-&nbsp; 10:23 PM</div>
+                </div>
+            </div>
+
+            <div class="details-bar">
+                <span>Transfer Details</span>
+                <span>تفاصيل التحويل</span>
+            </div>
+
+            <div class="data-content">
+                <div class="data-row">
+                    <div class="label-en">Amount</div>
+                    <div class="center-data bold-text" id="receipt-amt">1000 SAR</div>
+                    <div class="label-ar">المبلغ</div>
+                </div>
+
+                <div class="data-row">
+                    <div class="label-en">From</div>
+                    <div class="center-data">
+                        <div style="font-weight:700;" id="receipt-from">HAMID RAZA MOHSIN SHAFI</div>
+                        <div id="receipt-from-acc" class="muted" style="margin-top:6px;">SA** **** **** **** **** 7423</div>
+                        <div style="margin-top:6px;font-size:14px;color:#263244;">Al Rajhi Bank</div>
+                    </div>
+                    <div class="label-ar">من</div>
+                </div>
+
+                <div class="data-row">
+                    <div class="label-en">To</div>
+                    <div class="center-data">
+                        <div style="font-weight:700;" id="receipt-to">لؤي طاهر محمد جبران</div>
+                        <div id="receipt-to-acc" class="muted" style="margin-top:6px;">077020110006084429497</div>
+                    </div>
+                    <div class="label-ar">إلى</div>
+                </div>
+
+                <div class="data-row" style="border-bottom:none;">
+                    <div class="label-en">Purpose</div>
+                    <div class="center-data" id="receipt-purpose">Personal Remittances</div>
+                    <div class="label-ar">الغرض</div>
+                </div>
+            </div>
+
+            <div class="footer-image">
+                <img src="https://i.postimg.cc/7hTwfmSg/IMG_20260404_WA0005(2).jpg" alt="Al Rajhi Footer">
+            </div>
+        </div>
+
+        <div class="receipt-actions">
+            <button class="primary" onclick="window.print()"><i class="fa-solid fa-file-arrow-down" style="margin-inline-end:8px;"></i>Save as PDF / Share</button>
+            <button class="secondary" onclick="closeReceipt()"><i class="fa-solid fa-xmark" style="margin-inline-end:8px;"></i>Close</button>
+        </div>
+    </section>
+
+    <nav class="nav-master" id="bottom-nav">
+        <div class="nav-link active" onclick="navTo('home', this)"><i class="fa-solid fa-house"></i>الرئيسية</div>
+        <div class="nav-link" onclick="navTo('transfer', this)"><i class="fa-solid fa-money-bill-transfer"></i>التحويل</div>
+        <div class="halo-ring"><img src="https://i.postimg.cc/3rXCdVhW/FB_IMG_1745442053833.jpg" width="45" alt=""></div>
+        <div class="nav-link" onclick="navTo('payments', this)"><i class="fa-solid fa-receipt"></i>المدفوعات</div>
+        <div class="nav-link"><i class="fa-solid fa-border-all"></i>استكشف</div>
+    </nav>
+
+    <script>
+        // Navigation
+        function navTo(id, el) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(id);
+            if (target) target.classList.add('active');
+            if (el) { document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active')); el.classList.add('active'); }
+        }
+
+        // Input switch
+        function switchIn(type, el) {
+            document.querySelectorAll('.sel-opt').forEach(o => o.classList.remove('active'));
+            el.classList.add('active');
+            const label = document.getElementById('input-label');
+            const input = document.getElementById('dynamic-input');
+            const iconWrap = document.querySelector('.field-icon-wrap i');
+            if(type === 'acc') {
+                label.innerText = "رقم الحساب";
+                input.placeholder = "أدخل رقم الحساب المكون من 15 خانة";
+                if (iconWrap) iconWrap.className = 'fa-solid fa-building-columns';
+            }
+            if(type === 'iban') {
+                label.innerText = "الآيبان";
+                input.placeholder = "SA00 0000 0000...";
+                if (iconWrap) iconWrap.className = 'fa-solid fa-file-invoice';
+            }
+            if(type === 'phone') {
+                label.innerText = "رقم الجوال";
+                input.placeholder = "05XXXXXXXX";
+                if (iconWrap) iconWrap.className = 'fa-solid fa-mobile-screen-button';
+            }
+        }
+
+        // Process transfer: uses admin-status mock to simulate success/fail
+        function processTransfer() {
+            const amt = document.getElementById('transfer-amount').value || "0.00";
+            const statusEl = document.getElementById('admin-status');
+            const status = statusEl ? statusEl.value : 'success';
+
+            document.getElementById('loading-screen').style.display = 'flex';
+
+            setTimeout(() => {
+                document.getElementById('loading-screen').style.display = 'none';
+
+                if (status === 'success') {
+                    // toast
+                    const audio = document.getElementById('notif-sound');
+                    audio.play().catch(() => {}); // ignore autoplay errors
+
+                    const toast = document.getElementById('toast');
+                    const dateStr = new Date().toLocaleDateString('en-GB').replace(/\//g, '-');
+                    document.getElementById('toast-msg').innerHTML = `AlRajhiBank<br>خصم SAR ${amt} من حسابك ***8058 في ${dateStr} - تحويل`;
+                    toast.style.top = "40px";
+                    setTimeout(() => toast.style.top = "-150px", 5000);
+
+                    // fill receipt
+                    document.getElementById('success-amt').innerText = "SAR " + amt;
+                    document.getElementById('receipt-amt').innerText = amt + " SAR";
+                    document.getElementById('receipt-from').innerText = document.getElementById('main-user').innerText || 'سلطان القحطاني';
+                    document.getElementById('receipt-from-acc').innerText = 'SA80 **** **** **** 8058';
+                    const benName = document.getElementById('beneficiary-name').value || '-----';
+                    document.getElementById('receipt-to').innerText = benName;
+                    document.getElementById('receipt-to-acc').innerText = document.getElementById('dynamic-input').value || 'SA1234567890123';
+                    document.getElementById('receipt-purpose').innerText = 'Personal Remittances';
+
+                    // show date/time with English AM/PM and non-breaking spaces around separator
+                    const now = new Date();
+                    const datePart = now.getFullYear() + "/" + (now.getMonth()+1).toString().padStart(2,'0') + "/" + now.getDate().toString().padStart(2,'0');
+                    const timePart = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+                    document.getElementById('receipt-date').innerText = datePart + " \u00A0-\u00A0 " + timePart;
+
+                    document.getElementById('success-screen').style.display = 'flex';
+                } else {
+                    // show fail overlay and reason if provided
+                    const reason = document.getElementById('admin-reason').value || 'تم رفض العملية من النظام.';
+                    document.getElementById('fail-reason').innerText = reason;
+                    document.getElementById('fail-screen').style.display = 'flex';
+                }
+            }, 900); // simulated delay
+        }
+
+        // Receipt display
+        function showReceipt() {
+            document.getElementById('success-screen').style.display = 'none';
+            navTo('receipt-page');
+            document.querySelector('.app-header').style.display = 'none';
+            document.getElementById('bottom-nav').style.display = 'none';
+        }
+        function closeReceipt() {
+            document.querySelector('.app-header').style.display = '';
+            document.getElementById('bottom-nav').style.display = '';
+            navTo('home', document.querySelectorAll('.nav-link')[0]);
+        }
+
+        function closeOverlays() {
+            document.getElementById('fail-screen').style.display = 'none';
+            document.getElementById('loading-screen').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'none';
+        }
+
+        // Admin panel logic
+        function openAdmin() {
+            const panel = document.getElementById('admin-panel');
+            if (!panel) return;
+            panel.style.display = 'flex';
+            const nameEl = document.getElementById('admin-name');
+            const balEl = document.getElementById('admin-bal');
+            const userEl = document.getElementById('main-user');
+            const mainBalEl = document.getElementById('main-bal');
+            if (userEl) nameEl.value = userEl.innerText.trim();
+            if (mainBalEl) balEl.value = mainBalEl.innerText.trim();
+
+            const status = document.getElementById('admin-status');
+            const reasonRow = document.getElementById('admin-reason-row');
+            if (status) {
+                reasonRow.style.display = status.value === 'fail' ? 'block' : 'none';
+            }
+        }
+
+        function saveAdmin() {
+            const name = document.getElementById('admin-name').value || '';
+            const bal = document.getElementById('admin-bal').value || '';
+            const status = document.getElementById('admin-status').value || 'success';
+            const reason = document.getElementById('admin-reason').value || '';
+
+            const mainUser = document.getElementById('main-user');
+            const mainBal = document.getElementById('main-bal');
+
+            if (mainUser) mainUser.innerText = name;
+            if (mainBal) mainBal.innerText = bal;
+
+            window._adminMock = { status, reason };
+
+            document.getElementById('admin-panel').style.display = 'none';
+            console.log('Admin saved:', window._adminMock);
+        }
+
+        // triple-tap quick admin access
+        let taps = 0;
+        function adminAccess() {
+            taps++;
+            if (taps === 3) {
+                openAdmin();
+                taps = 0;
+            }
+            setTimeout(() => taps = 0, 1400);
+        }
+
+        // initialize page
+        window.addEventListener('DOMContentLoaded', () => {
+            const countries = ["السعودية","مصر","تركيا","الإمارات","الأردن","المغرب","باكستان","الهند","أمريكا","بريطانيا","فرنسا","ألمانيا","عمان","قطر","الكويت","البحرين","الجزائر","تونس"];
+            const drop = document.getElementById('country-dropdown');
+            if(drop) {
+                countries.sort().forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.textContent = c;
+                    drop.appendChild(opt);
+                });
+            }
+
+            const pGrid = document.getElementById('pay-grid');
+            if(pGrid) {
+                const icons = [{n:"كهرباء", i:"bolt", c:"#F59E0B"}, {n:"مياه", i:"droplet", c:"#0EA5E9"}, {n:"اتصالات", i:"phone", c:"#8B5CF6"}, {n:"إنترنت", i:"wifi", c:"#10B981"}, {n:"مرور", i:"car", c:"#475569"}];
+                for(let i=1; i<=50; i++){
+                    const cur = icons[i % icons.length];
+                    const card = document.createElement('div');
+                    card.style.cssText = "background:white;border-radius:22px;padding:20px 10px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,0.02);border:1px solid #F0F3F7;";
+                    card.innerHTML = `<i class="fa-solid fa-${cur.i}" style="color:${cur.c};font-size:26px;margin-bottom:10px;display:block;"></i><p style="font-size:10px;font-weight:900;color:var(--rajhi-blue)">${cur.n} ${i}</p>`;
+                    pGrid.appendChild(card);
+                }
+            }
+
+            // set initial date/time in receipt with English AM/PM and non-breaking spacing
+            const now = new Date();
+            const datePartInit = now.getFullYear() + "/" + (now.getMonth()+1).toString().padStart(2,'0') + "/" + now.getDate().toString().padStart(2,'0');
+            const timePartInit = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+            const initDateStr = datePartInit + " \u00A0-\u00A0 " + timePartInit;
+            const rDate = document.getElementById('receipt-date');
+            if (rDate) rDate.innerText = initDateStr;
+
+            // show/hide admin reason on change
+            const status = document.getElementById('admin-status');
+            if (status) {
+                status.addEventListener('change', function () {
+                    const reasonRow = document.getElementById('admin-reason-row');
+                    reasonRow.style.display = this.value === 'fail' ? 'block' : 'none';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
